@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.2
+
+Home Assistant 2028.2 compatibility.
+
+- replace the Number and Button constants that Home Assistant removes in 2028.2
+- keep Home Assistant 2026.8 as the minimum version
+
+No Backend API role names or control behavior changed in this release.
+
 ## 1.4.1
 
 Rectifier alarm/status role-domain compatibility fix.

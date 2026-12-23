@@ -8,6 +8,13 @@ CONF_CHARGER_DEVICE_ID: Final = "charger_device_id"
 CONF_CONTRACT_VERSION: Final = "contract_version"
 
 ESPHOME_DOMAIN: Final = "esphome"
+
+# Home Assistant removes its own constants for these names in 2028.2. The enums
+# that replace them do not exist before 2026.11.
+ATTR_VALUE: Final = "value"
+SERVICE_PRESS: Final = "press"
+SERVICE_SET_VALUE: Final = "set_value"
+
 SUPPORTED_CONTRACT_VERSIONS: Final = frozenset({"1"})
 
 CONTRACT_ROLE: Final = "metadata.contract_version"

@@ -8,17 +8,10 @@ from math import isfinite
 from collections.abc import Callable
 from typing import Any
 
-from homeassistant.components.button.const import (
-    DOMAIN as BUTTON_DOMAIN,
-    SERVICE_PRESS,
-)
+from homeassistant.components.button.const import DOMAIN as BUTTON_DOMAIN
 from homeassistant.components.number.const import (
-    ATTR_MAX,
-    ATTR_MIN,
-    ATTR_STEP,
-    ATTR_VALUE,
     DOMAIN as NUMBER_DOMAIN,
-    SERVICE_SET_VALUE,
+    NumberEntityCapabilityAttribute,
 )
 from homeassistant.components.switch import DOMAIN as SWITCH_DOMAIN
 from homeassistant.const import (
@@ -32,7 +25,13 @@ from homeassistant.const import (
 from homeassistant.core import Context, HomeAssistant, State
 from homeassistant.helpers import entity_registry as er
 
-from .const import CONTRACT_ROLE, SUPPORTED_CONTRACT_VERSIONS
+from .const import (
+    ATTR_VALUE,
+    CONTRACT_ROLE,
+    SERVICE_PRESS,
+    SERVICE_SET_VALUE,
+    SUPPORTED_CONTRACT_VERSIONS,
+)
 from .control import CONTROL_SPECS, ControlAction, ControlSpec
 from .models import CapabilityResolution, ChargerResolution, ResolvedRole
 from .resolver import resolve_charger
@@ -447,9 +446,9 @@ class ChargerInstance:
         """Return frontend metadata for one Home Assistant Number entity."""
         attributes = state.attributes if state is not None else {}
         return {
-            "min": attributes.get(ATTR_MIN),
-            "max": attributes.get(ATTR_MAX),
-            "step": attributes.get(ATTR_STEP),
+            "min": attributes.get(NumberEntityCapabilityAttribute.MIN),
+            "max": attributes.get(NumberEntityCapabilityAttribute.MAX),
+            "step": attributes.get(NumberEntityCapabilityAttribute.STEP),
             "unit": attributes.get(ATTR_UNIT_OF_MEASUREMENT),
         }
 
@@ -466,8 +465,8 @@ class ChargerInstance:
                 f"Semantic role {role} requires a finite numeric value",
             )
 
-        minimum = state.attributes.get(ATTR_MIN)
-        maximum = state.attributes.get(ATTR_MAX)
+        minimum = state.attributes.get(NumberEntityCapabilityAttribute.MIN)
+        maximum = state.attributes.get(NumberEntityCapabilityAttribute.MAX)
 
         if isinstance(minimum, int | float) and value < minimum:
             raise ChargerControlError(
